@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tide</title>
+<meta name="description" content="Tide: a calm CARC trainer for the Tindeq Progressor. Keep the waterline in the stripe.">
+<meta name="theme-color" content="#fff8ef">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: calm and playful, one idea on screen
+   IDEA a glass you fill by pulling: keep the waterline in the stripe, and the week's clock runs
+   PICTURE full-screen water whose level is your pull, calm when steady, choppy when shaky, coloured by zone
+   COLOUR warm paper air, teal water in the zone, blue when light, coral when too hard
+   TYPE Fredoka for the big number + Nunito for labels
+   LAYOUT water fills the screen, number above the stripe, week bar along the top, three small pills at the bottom */
+:root{color-scheme:light;--ink:#1d2433;--paper:#fff8ef;--soft:#5d6577;--line:#e6dccf;--teal:#20b2a0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#app{position:relative;height:100%;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:calc(max(6px,env(safe-area-inset-top,0px)) + 14px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));z-index:2;pointer-events:none;font-variant-numeric:tabular-nums}
+#week{font:600 20px Fredoka,Nunito,system-ui,sans-serif;white-space:nowrap}
+#week small{font:800 14px Nunito,system-ui,sans-serif;color:var(--soft)}
+#today{font:800 14px Nunito,system-ui,sans-serif;color:var(--soft);white-space:nowrap}
+.card{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(460px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;background:#fff;border-radius:24px;padding:20px;box-shadow:0 10px 40px rgba(29,36,51,.18);z-index:3}
+.card[hidden]{display:none}
+h1{font:600 40px/1.05 Fredoka,Nunito,system-ui,sans-serif;margin:0 0 6px}
+h2{font:600 28px/1.1 Fredoka,Nunito,system-ui,sans-serif;margin:0 0 10px}
+p{margin:0 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 140px}
+#connectBtn{flex:2 1 180px}
+.btn{min-height:50px;border:0;border-radius:16px;font:600 18px/1 Fredoka,Nunito,system-ui,sans-serif;padding:12px 16px;background:#eef0f4;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff}
+.btn:active,.pill:active{transform:scale(.98)}
+.btn:focus-visible,.link:focus-visible,.pill:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.link{background:none;border:0;color:var(--soft);font:700 15px/1.3 Nunito,system-ui,sans-serif;text-decoration:underline;padding:12px 2px;min-height:44px;cursor:pointer;text-align:left}
+.note{background:#fff1d6;border-radius:12px;padding:10px 12px;font-size:15px}
+.note[hidden]{display:none}
+#bar{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;pointer-events:none}
+#bar[hidden]{display:none}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;pointer-events:auto}
+.pill{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font:600 16px/1 Fredoka,Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(29,36,51,.14)}
+.pill[hidden]{display:none}
+#devInfo{font:800 13px Nunito,system-ui,sans-serif;color:var(--dev);min-height:18px;text-align:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#eef0f4;color:var(--ink);font:800 15px Nunito,system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.chip:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+body{--hud:#1d2433;--hudsoft:#5d6577;--dev:rgba(255,255,255,.9)}
+body[data-style=moon]{--hud:#f3f5ff;--hudsoft:#aab3d6}
+body[data-style=ring]{--dev:#5d6577}
+#week{color:var(--hud)}
+#week small,#today{color:var(--hudsoft)}
+form{display:grid;gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fl{font:700 14px/1.3 Nunito,system-ui,sans-serif;color:var(--soft);display:grid;gap:4px}
+.inp{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:#fff}
+.inp:focus-within{border-color:var(--teal)}
+.inp input{flex:1;width:100%;border:0;background:transparent;font:700 17px Nunito,system-ui,sans-serif;color:var(--ink);padding:11px 0}
+.inp input:focus{outline:none}
+.u{font:700 15px Nunito,system-ui,sans-serif;color:var(--soft)}
+.seg{border:0;padding:0;margin:0;display:flex;gap:6px;flex-wrap:wrap}
+.seg legend{font:700 14px Nunito,system-ui,sans-serif;color:var(--soft);margin-bottom:4px;padding:0}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#eef0f4;font:800 15px Nunito,system-ui,sans-serif;cursor:pointer}
+.seg input:checked+span{background:var(--ink);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--teal)}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="cv" aria-label="The water level shows how hard you are pulling. Keep the waterline inside the stripe."></canvas>
+  <div id="top"><span id="week"></span><span id="today"></span></div>
+
+  <section id="home" class="card">
+    <h1>Tide</h1>
+    <p>Pull your Tindeq to raise the water. The week’s clock runs while the waterline is in the stripe.</p>
+    <p id="btNote" class="note" hidden></p>
+    <div class="row">
+      <button id="connectBtn" class="btn primary">Connect Tindeq</button>
+      <button id="demoBtn" class="btn">Try demo</button>
+    </div>
+    <div id="stylePick" class="chips" role="group" aria-label="Style"></div>
+    <button id="homeSettings" class="link">Settings: <span id="hSummary"></span></button>
+  </section>
+
+  <div id="bar" hidden>
+    <div class="pills">
+      <button id="zeroBtn" class="pill">Zero</button>
+      <button id="liveSettings" class="pill">Settings</button>
+      <button id="styleBtn" class="pill">Style</button>
+      <button id="disconnectBtn" class="pill">Disconnect</button>
+    </div>
+    <div id="devInfo"></div>
+  </div>
+
+  <section id="settings" class="card" hidden>
+    <h2>Settings</h2>
+    <form id="setForm" novalidate>
+      <div class="grid2">
+        <label class="fl">Target<span class="inp"><input id="sTarget" type="number" inputmode="decimal" step="0.5"><span class="u" data-u></span></span></label>
+        <label class="fl">Stripe ±<span class="inp"><input id="sTol" type="number" inputmode="decimal" step="0.5"><span class="u" data-u></span></span></label>
+      </div>
+      <label class="fl">Weekly goal<span class="inp"><input id="sGoal" type="number" inputmode="decimal" step="0.5"><span class="u">hours</span></span></label>
+      <fieldset class="seg"><legend>Units</legend>
+        <label><input type="radio" name="units" id="uLb" value="lb"><span>lb</span></label>
+        <label><input type="radio" name="units" id="uKg" value="kg"><span>kg</span></label>
+      </fieldset>
+      <div class="row">
+        <button type="submit" class="btn primary">Save</button>
+        <button type="button" id="setCancel" class="btn">Cancel</button>
+      </div>
+    </form>
+  </section>
+</div>
+<script>
+{
+/* T lives on window so the page can be swapped for a new version without dropping the Tindeq. */
+const T = window.T = window.T || {};
+const gen = T.gen = (T.gen || 0) + 1;
+const $ = id => document.getElementById(id);
+const LB = 2.20462, TOP = 96;
+const cv = $('cv'), ctx = cv.getContext('2d'), app = $('app');
+const FD = 'Fredoka, Nunito, system-ui, sans-serif';
+
+/* ---------- settings ---------- */
+const DEF = {target:15, tol:3, units:'lb', goalH:3, style:'tide'};
+const STY = {
+  tide:{name:'Tide', bg:'#fff8ef', fg:'#1d2433', inv:'#ffffff', bar:'#20b2a0', track:'rgba(29,36,51,.08)'},
+  moon:{name:'Moon', bg:'#0b1030', fg:'#f3f5ff', inv:'#1d2433', bar:'#8fe3d5', track:'rgba(255,255,255,.14)'},
+  ring:{name:'Ring', bg:'#f4f1ea', fg:'#1d2433', inv:'#ffffff', bar:'#20b2a0', track:'rgba(29,36,51,.08)'},
+  ink:{name:'Ink', bg:'#fafafa', fg:'#111111', inv:'#ffffff', bar:'#111111', track:'rgba(0,0,0,.08)'}
+};
+const STARS = Array.from({length: 70}, (_, i) => { const r = n => { const v = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return v - Math.floor(v); }; return [r(1), r(2) * 0.95, 0.6 + r(3) * 1.4, 0.6 + r(4) * 1.6, r(5) * 6]; });
+let cfg = {...DEF};
+function loadLocal(){ try{ const s = JSON.parse(localStorage.getItem('tide-settings') || 'null'); if (s) cfg = {...DEF, ...s}; }catch(e){} if (!(cfg.goalH > 0)) cfg.goalH = 3; if (!STY[cfg.style]) cfg.style = 'tide'; }
+function saveLocal(){ try{ localStorage.setItem('tide-settings', JSON.stringify(cfg)); }catch(e){} }
+const toU = lb => cfg.units === 'kg' ? lb / LB : lb;
+const U = () => cfg.units;
+const fmt = (lb, d = 1) => toU(lb).toFixed(d);
+const fmtN = lb => { const v = toU(lb); return Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1); };
+const p2 = n => String(n).padStart(2, '0');
+const hms = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + ':' + p2(m) + ':' + p2(s % 60) : m + ':' + p2(s % 60); };
+function bands(){ const lo = cfg.target - cfg.tol, hi = cfg.target + cfg.tol; return {lo, hi, scaleMax: Math.max(cfg.target * 2, hi + 4)}; }
+
+/* ---------- the week's log: seconds in the stripe, per day ---------- */
+let log = {}, dirty = 0;
+const dayKey = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+function loadLog(){
+  try{ log = JSON.parse(localStorage.getItem('tide-log') || '{}') || {}; }catch(e){ log = {}; }
+  const keep = dayKey(new Date(Date.now() - 70 * 864e5));
+  for (const k of Object.keys(log)) if (k < keep) delete log[k];
+}
+function saveLog(){ dirty = 0; try{ localStorage.setItem('tide-log', JSON.stringify(log)); }catch(e){} }
+function addTime(dt){ const k = dayKey(new Date()); log[k] = (log[k] || 0) + dt; dirty += dt; if (dirty >= 5) saveLog(); }
+const todaySecs = () => log[dayKey(new Date())] || 0;
+function weekSecs(){
+  const d = new Date(), sinceMon = (d.getDay() + 6) % 7; let s = 0;
+  for (let i = 0; i <= sinceMon; i++) s += log[dayKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - i))] || 0;
+  return s;
+}
+
+/* ---------- state ---------- */
+const S = {mode:'home', src:'none', t:0, fEma:0, f:0, lvl:0, lvlV:0, col:[76,134,240], hist:[], amp:4, bubbles:[], settingsFrom:'home'};
+const COL = {zone:[32,178,160], light:[76,134,240], hard:[240,89,74], idle:[76,134,240]};
+let W = 0, H = 0, DPR = 1, VB = 0, VBt = 0;
+const base = () => VB - 26;
+function yOf(f){ return base() - Math.max(0, Math.min(1.06, f / bands().scaleMax)) * (base() - TOP); }
+function fOfY(y){ return Math.max(0, (base() - y) / (base() - TOP)) * bands().scaleMax; }
+function layout(){
+  const r = app.getBoundingClientRect();
+  W = Math.max(240, r.width); H = Math.max(240, r.height); DPR = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  viewTarget(); VB = VBt; if (!S.lvl) S.lvl = yOf(0);
+}
+function viewTarget(){
+  VBt = H;
+  for (const id of ['home', 'bar']){ const el = $(id); if (!el.hidden){ const top = el.offsetTop; if (top - TOP > 200) VBt = top - 6; } }
+}
+async function keepAwake(){ try{ if ('wakeLock' in navigator && document.visibilityState === 'visible') T.wake = await navigator.wakeLock.request('screen'); }catch(e){} }
+function letSleep(){ try{ T.wake && T.wake.release(); }catch(e){} T.wake = null; }
+
+/* ---------- Tindeq Progressor over Web Bluetooth ---------- */
+const SVC = '7e4e1701-1ea6-40c9-9dcc-13d34ffead57', DATA = '7e4e1702-1ea6-40c9-9dcc-13d34ffead57', CTRL = '7e4e1703-1ea6-40c9-9dcc-13d34ffead57';
+const CMD = {START:101, STOP:102, BATT:111};
+const BT = navigator.bluetooth || navigator.webble || null;
+let lastCmd = 0, writeQ = Promise.resolve(), lastUs = null;
+const rec = [];
+if (typeof T.zeroLb !== 'number') T.zeroLb = 0;
+function send(cmd){
+  writeQ = writeQ.then(async () => {
+    const c = T.ctrl; if (!c) return; lastCmd = cmd; const v = new Uint8Array([cmd]);
+    try{ if (c.writeValueWithResponse) await c.writeValueWithResponse(v); else await c.writeValue(v); }
+    catch(e){ try{ await c.writeValue(v); }catch(e2){ console.warn('Tindeq write failed', e2); } }
+  }).catch(() => {});
+  return writeQ;
+}
+function onSample(kg, us){
+  const raw = kg * LB, now = performance.now();
+  rec.push([now, raw]); while (rec.length && now - rec[0][0] > 1000) rec.shift();
+  let dt = 1 / 80;
+  if (lastUs !== null){ const d = ((us - lastUs) >>> 0) / 1e6; if (d > 0 && d < 0.5) dt = d; }
+  lastUs = us;
+  if (S.src !== 'ble') return;
+  S.fEma += (1 - Math.exp(-dt / 0.06)) * ((raw - T.zeroLb) - S.fEma);
+  /* The week's clock is driven by the Tindeq's own samples, so it keeps counting when this tab is in the background. */
+  const b = bands(); if (S.mode === 'live' && S.fEma >= b.lo && S.fEma <= b.hi) addTime(dt);
+}
+function handlePacket(dv){
+  if (!dv || dv.byteLength < 2) return 0;
+  const kind = dv.getUint8(0), len = dv.getUint8(1), end = Math.min(dv.byteLength, 2 + len);
+  let n = 0;
+  if (kind === 1){ for (let o = 2; o + 8 <= end; o += 8){ onSample(dv.getFloat32(o, true), dv.getUint32(o + 4, true)); n++; } }
+  else if (kind === 0 && lastCmd === CMD.BATT && end - 2 >= 4){ T.battMv = dv.getUint32(2, true); devInfo(); }
+  else if (kind === 4){ T.lowBatt = true; devInfo(); }
+  return n;
+}
+const connected = () => !!(T.dev && T.dev.gatt && T.dev.gatt.connected && T.ctrl);
+async function connect(){
+  if (!BT){ note(noBtText()); return; }
+  try{
+    note('Pick your Progressor in the list. Press its button first if it’s asleep.');
+    const dev = await BT.requestDevice({filters:[{namePrefix:'Progressor'}, {services:[SVC]}], optionalServices:[SVC]});
+    if (!dev.__tide){ dev.__tide = true; dev.addEventListener('gattserverdisconnected', () => { const f = window.T && window.T.onDisconnect; if (f) f(); }); }
+    T.dev = dev; T.lowBatt = false;
+    const server = await dev.gatt.connect(), svc = await server.getPrimaryService(SVC);
+    const dataCh = await svc.getCharacteristic(DATA); T.ctrl = await svc.getCharacteristic(CTRL);
+    if (!dataCh.__tide){ dataCh.__tide = true; dataCh.addEventListener('characteristicvaluechanged', e => { const f = window.T && window.T.onPacket; if (f) f(e.target.value); }); }
+    await dataCh.startNotifications();
+    lastUs = null;
+    await send(CMD.BATT); await new Promise(r => setTimeout(r, 250)); await send(CMD.START);
+    note(''); enterLive('ble');
+    setTimeout(() => { const m = recentMean(); if (m !== null && Math.abs(m) < 4) zeroNow(); }, 700);
+  }catch(e){ btError(e); }
+}
+function onDisconnect(){
+  T.ctrl = null; saveLog();
+  if (S.src === 'ble'){ S.src = 'none'; goHome('Tindeq disconnected. Press its button to wake it, then connect again.'); }
+}
+async function disconnect(){ try{ if (T.ctrl) await send(CMD.STOP); }catch(e){} try{ T.dev && T.dev.gatt && T.dev.gatt.connected && T.dev.gatt.disconnect(); }catch(e){} T.ctrl = null; }
+function recentMean(){ const now = performance.now(), r = rec.filter(x => now - x[0] < 500); return r.length ? r.reduce((a, x) => a + x[1], 0) / r.length : null; }
+function zeroNow(){ const m = recentMean(); if (m === null) return; T.zeroLb = m; S.fEma = 0; }
+function devInfo(){
+  const parts = [];
+  if (S.src === 'ble'){
+    if (T.dev && T.dev.name) parts.push(T.dev.name);
+    if (T.battMv) parts.push('battery ' + (T.battMv / 1000).toFixed(2) + ' V');
+    if (T.lowBatt) parts.push('battery low, charge soon');
+  } else if (S.src === 'demo') parts.push('Demo: drag up and down on the water. Demo time doesn’t count.');
+  $('devInfo').textContent = parts.join(' · ');
+}
+function noBtText(){ return 'This browser can’t use Bluetooth. Open it in Chrome on a computer or Android, or in the free Bluefy browser on iPhone. The demo works anywhere.'; }
+function btError(e){
+  const n = e && e.name;
+  let m = 'Couldn’t connect: ' + ((e && e.message) || e);
+  if (n === 'NotFoundError') m = 'No Progressor picked. Press its button to wake it, close the Tindeq app so it isn’t holding the connection, and try again.';
+  else if (n === 'SecurityError') m = 'Chrome blocked Bluetooth for this page. Check that Chrome is allowed to use Bluetooth in System Settings › Privacy & Security › Bluetooth, then try again.';
+  else if (n === 'NotAllowedError') m = 'Bluetooth permission was refused. Allow it for this browser and try again.';
+  else if (n === 'NotSupportedError') m = 'Bluetooth looks switched off. Turn it on and try again.';
+  else if (n === 'NetworkError') m = 'Lost the Tindeq while connecting. Wake it and try again.';
+  note(m);
+}
+function note(msg){ const n = $('btNote'); n.textContent = msg; n.hidden = !msg; }
+
+/* ---------- demo input ---------- */
+let demoPtr = null, spaceDown = false;
+cv.addEventListener('pointerdown', e => { if (S.src !== 'demo') return; demoPtr = fOfY(e.offsetY); try{ cv.setPointerCapture(e.pointerId); }catch(_){} });
+cv.addEventListener('pointermove', e => { if (S.src === 'demo' && demoPtr !== null) demoPtr = fOfY(e.offsetY); });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) cv.addEventListener(ev, () => { demoPtr = null; });
+addEventListener('keydown', e => { if (e.code === 'Space' && S.src === 'demo' && !e.target.closest('form')){ spaceDown = true; e.preventDefault(); } });
+addEventListener('keyup', e => { if (e.code === 'Space') spaceDown = false; });
+function autopilot(t){ return cfg.target + Math.sin(t * 0.9) * cfg.tol * 0.45 + Math.sin(t * 0.23 + 1) * cfg.tol * 0.3; }
+
+/* ---------- flow ---------- */
+function show(id){ $('home').hidden = id !== 'home'; $('settings').hidden = id !== 'settings'; $('bar').hidden = id !== 'bar'; if (W) viewTarget(); }
+function goHome(msg){
+  if (connected()){ enterLive('ble'); return; }
+  S.src = 'none'; S.mode = 'home'; letSleep(); show('home'); note(msg || (BT ? '' : noBtText())); summary();
+}
+function enterLive(src){
+  if (S.mode !== 'live') S.fEma = 0;
+  S.src = src; S.mode = 'live'; demoPtr = null;
+  $('zeroBtn').hidden = src !== 'ble';
+  $('disconnectBtn').textContent = src === 'demo' ? 'Exit demo' : 'Disconnect';
+  devInfo(); show('bar'); keepAwake();
+}
+function summary(){ $('hSummary').textContent = fmtN(cfg.target) + ' ' + U() + ' ±' + fmtN(cfg.tol) + ' · ' + fmtN2(cfg.goalH) + ' h a week'; }
+const fmtN2 = v => Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1);
+
+/* ---------- update ---------- */
+function ema(target, dt){ S.fEma += (1 - Math.exp(-dt / 0.06)) * (target - S.fEma); }
+function state(){
+  const b = bands(), f = S.f;
+  if (S.mode === 'live' && f < 1.5) return 'idle';
+  return f < b.lo ? 'light' : f > b.hi ? 'hard' : 'zone';
+}
+function bubble(){
+  S.bubbles.push({x: Math.random() * W, y: H + 10, r: 2 + Math.random() * 5, vy: -(40 + Math.random() * 70), ph: Math.random() * 6});
+  if (S.bubbles.length > 120) S.bubbles.shift();
+}
+let hudT = 1;
+function update(dt){
+  S.t += dt;
+  if (S.mode === 'home') ema(autopilot(S.t), dt);
+  else if (S.src === 'demo') ema(spaceDown ? cfg.target : (demoPtr === null ? 0 : demoPtr), dt);
+  else if (S.src !== 'ble') ema(0, dt);
+  S.f = S.fEma;
+  const now = performance.now();
+  S.hist.push([now, S.f]); while (S.hist.length && now - S.hist[0][0] > 600) S.hist.shift();
+  const mean = S.hist.reduce((a, h) => a + h[1], 0) / S.hist.length;
+  const sd = Math.sqrt(S.hist.reduce((a, h) => a + (h[1] - mean) ** 2, 0) / S.hist.length);
+  VB += (VBt - VB) * Math.min(1, dt * 6);
+  S.lvlV += ((yOf(S.f) - S.lvl) * 90 - S.lvlV * 13) * dt; S.lvl += S.lvlV * dt;
+  const ampT = 3 + Math.min(1.5, sd / cfg.tol) * 16 + Math.min(12, Math.abs(S.lvlV) * 0.03);
+  S.amp += (ampT - S.amp) * Math.min(1, dt * 3);
+  const st = state(), tc = COL[st]; S.col = S.col.map((c, i) => c + (tc[i] - c) * Math.min(1, dt * 4));
+  if (Math.random() < dt * (st === 'zone' ? 9 : 3)) bubble();
+  for (const p of S.bubbles){ p.y += p.vy * dt; p.x += Math.sin(now / 400 + p.ph) * 12 * dt; }
+  S.bubbles = S.bubbles.filter(p => p.y > S.lvl + p.r + 2);
+  hudT += dt; if (hudT > 0.2){ hudT = 0; hud(); viewTarget(); }
+}
+function hud(){
+  const w = weekSecs(), goal = cfg.goalH * 3600, wk = $('week');
+  wk.textContent = hms(w) + ' ';
+  const sm = document.createElement('small'); sm.textContent = w >= goal ? 'this week · goal of ' + fmtN2(cfg.goalH) + ' h done' : 'of ' + fmtN2(cfg.goalH) + ' h this week'; wk.append(sm);
+  $('today').textContent = 'Today ' + hms(todaySecs());
+}
+
+/* ---------- drawing ---------- */
+function wave(level, A, p1, p2){
+  ctx.beginPath(); ctx.moveTo(0, H + 2);
+  for (let x = 0; x <= W + 10; x += 10) ctx.lineTo(x, level + A * Math.sin(x * 0.017 + p1) + A * 0.45 * Math.sin(x * 0.043 - p2));
+  ctx.lineTo(W + 10, H + 2); ctx.closePath();
+}
+function line(){
+  const b = bands(), st = state();
+  return st === 'hard' ? 'Too hard, ease off' : st === 'zone' ? 'That’s it' : st === 'light' ? 'A bit more' : 'Aim for ' + fmtN(b.lo) + '–' + fmtN(b.hi) + ' ' + U();
+}
+function numPos(y1){
+  const size = Math.round(Math.max(56, Math.min(120, W * 0.22, (y1 - TOP) * 0.9)));
+  return {cx: W / 2, size, ny: Math.max(TOP + size * 0.55, Math.min(y1 - 54, TOP + (y1 - TOP) * 0.62))};
+}
+function band(y1, y2, fill, lineCol, labelCol){
+  const b = bands();
+  ctx.fillStyle = fill; ctx.fillRect(0, y1, W, y2 - y1);
+  ctx.fillStyle = lineCol; ctx.fillRect(0, y1 - 1, W, 2); ctx.fillRect(0, y2 - 1, W, 2);
+  ctx.font = '800 13px Nunito, system-ui, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillStyle = labelCol;
+  ctx.fillText(fmtN(b.lo) + '–' + fmtN(b.hi) + ' ' + U(), W - 16, y1 - 6);
+}
+const DRAW = {
+  tide(b, t, y1, y2){
+    band(y1, y2, 'rgba(29,36,51,.06)', 'rgba(29,36,51,.22)', 'rgba(29,36,51,.55)');
+    const c = S.col.map(Math.round), lvl = S.lvl, A = S.amp;
+    ctx.fillStyle = 'rgb(' + c.map(v => Math.round(v + (255 - v) * 0.45)) + ')'; wave(lvl - 7, A * 1.15, t * 1.2 + 1.5, t * 1.8 + 0.7); ctx.fill();
+    wave(lvl, A, t * 1.6, t * 2.3); ctx.fillStyle = 'rgb(' + c + ')'; ctx.fill();
+    ctx.save(); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.35)';
+    for (const p of S.bubbles){ ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+    ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fillRect(0, y1 - 1, W, 2); ctx.fillRect(0, y2 - 1, W, 2);
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.beginPath();
+    for (let x = 0; x <= W + 10; x += 10){ const y = lvl + A * Math.sin(x * 0.017 + t * 1.6) + A * 0.45 * Math.sin(x * 0.043 - t * 2.3); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.stroke();
+    return {shape: () => wave(lvl, A, t * 1.6, t * 2.3), ...numPos(y1)};
+  },
+  moon(b, t, y1, y2){
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b1030'); g.addColorStop(1, '#27306a'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    for (const s of STARS){ ctx.fillStyle = 'rgba(255,255,255,' + (0.35 + 0.3 * Math.sin(t * s[3] + s[4])).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(s[0] * W, s[1] * base(), s[2], 0, 7); ctx.fill(); }
+    band(y1, y2, 'rgba(255,255,255,.07)', 'rgba(255,255,255,.3)', 'rgba(255,255,255,.65)');
+    const c = S.col.map(Math.round), r = Math.max(26, Math.min(W, H) * 0.075), x = W / 2, y = S.lvl, A = S.amp, gr = r * 3 + A * 2;
+    const glow = ctx.createRadialGradient(x, y, r * 0.8, x, y, gr);
+    glow.addColorStop(0, 'rgba(' + c + ',.55)'); glow.addColorStop(1, 'rgba(' + c + ',0)');
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y, gr, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgb(' + c.map(v => Math.round(v + (255 - v) * 0.7)) + ')'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(11,16,48,.08)';
+    for (const m of [[-0.3, -0.25, 0.22], [0.35, 0.1, 0.16], [-0.1, 0.42, 0.12]]){ ctx.beginPath(); ctx.arc(x + m[0] * r, y + m[1] * r, m[2] * r, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#070a1f'; ctx.beginPath(); ctx.moveTo(0, H + 2);
+    for (let hx = 0; hx <= W + 20; hx += 20) ctx.lineTo(hx, base() + 6 * Math.sin(hx * 0.006 + 1) + 4 * Math.sin(hx * 0.019));
+    ctx.lineTo(W + 20, H + 2); ctx.closePath(); ctx.fill();
+    return {shape: () => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); }, ...numPos(y1)};
+  },
+  ring(b, t){
+    const top = TOP + 6, bot = base(), cy = (top + bot) / 2, R = Math.max(60, Math.min(W * 0.46, (bot - top) / 2 - 18)), x = W / 2;
+    const rOf = f => Math.max(0, Math.min(1.06, f / b.scaleMax)) * R, r1 = rOf(b.lo), r2 = rOf(b.hi);
+    ctx.fillStyle = 'rgba(29,36,51,.07)'; ctx.beginPath(); ctx.arc(x, cy, r2, 0, 7); ctx.moveTo(x + r1, cy); ctx.arc(x, cy, r1, 0, 7); ctx.fill('evenodd');
+    ctx.strokeStyle = 'rgba(29,36,51,.25)'; ctx.lineWidth = 2;
+    for (const rr of [r1, r2]){ ctx.beginPath(); ctx.arc(x, cy, rr, 0, 7); ctx.stroke(); }
+    ctx.font = '800 13px Nunito, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillStyle = 'rgba(29,36,51,.55)';
+    ctx.fillText(fmtN(b.lo) + '–' + fmtN(b.hi) + ' ' + U(), x, cy - r2 - 8);
+    const r = rOf(fOfY(S.lvl)), c = S.col.map(Math.round), k = r > 4 ? 1 + (S.amp - 3) * 0.3 : 0;
+    const blob = (rad, kk) => { ctx.beginPath(); for (let th = 0; th < 6.3; th += 0.1){ const rr = Math.max(0, rad + kk * (Math.sin(5 * th + t * 2) + 0.6 * Math.sin(3 * th - t * 1.4))), px = x + rr * Math.cos(th), py = cy + rr * Math.sin(th); th ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); };
+    if (r > 1){
+      ctx.fillStyle = 'rgb(' + c.map(v => Math.round(v + (255 - v) * 0.45)) + ')'; blob(r + 7, k * 1.2); ctx.fill();
+      ctx.fillStyle = 'rgb(' + c + ')'; blob(r, k); ctx.fill();
+      ctx.save(); blob(r, k); ctx.clip(); ctx.strokeStyle = 'rgba(255,255,255,.45)';
+      for (const rr of [r1, r2]){ ctx.beginPath(); ctx.arc(x, cy, rr, 0, 7); ctx.stroke(); }
+      ctx.restore();
+    }
+    const size = Math.round(Math.max(40, Math.min(110, R * 0.3)));
+    return {shape: () => blob(r, k), cx: x, size, ny: cy + size * 0.34, subGap: 28};
+  },
+  ink(b, t, y1, y2){
+    band(y1, y2, 'rgba(0,0,0,.05)', '#111111', 'rgba(0,0,0,.6)');
+    const st = state(), lvl = S.lvl;
+    ctx.fillStyle = st === 'zone' ? '#111111' : st === 'hard' ? '#e5484d' : '#a3a8b0'; ctx.fillRect(0, lvl, W, H - lvl + 2);
+    ctx.fillStyle = 'rgba(255,255,255,.6)'; for (const yy of [y1, y2]) if (yy > lvl) ctx.fillRect(0, yy - 1, W, 2);
+    return {shape: () => { ctx.beginPath(); ctx.rect(0, lvl, W, H - lvl + 2); }, ...numPos(y1)};
+  }
+};
+function render(){
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const sty = STY[cfg.style] || STY.tide, b = bands(), t = performance.now() / 1000;
+  ctx.fillStyle = sty.bg; ctx.fillRect(0, 0, W, H);
+  const n = (DRAW[cfg.style] || DRAW.tide)(b, t, yOf(b.hi), yOf(b.lo));
+  if (S.mode === 'live'){
+    const txt = fmt(Math.max(0, S.f)), sub = line();
+    const paint = col => {
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = col;
+      ctx.font = '600 ' + n.size + 'px ' + FD; const w = ctx.measureText(txt).width; ctx.fillText(txt, n.cx, n.ny);
+      ctx.font = '700 ' + Math.round(n.size * 0.24) + 'px Nunito, system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.fillText(U(), n.cx + w / 2 + 6, n.ny);
+      ctx.textAlign = 'center'; ctx.font = '800 18px Nunito, system-ui, sans-serif'; ctx.fillText(sub, n.cx, n.ny + (n.subGap || 32));
+    };
+    paint(sty.fg);
+    ctx.save(); n.shape(); ctx.clip(); paint(sty.inv); ctx.restore();
+  }
+  /* the week: one bar across the top */
+  const frac = Math.min(1, weekSecs() / (cfg.goalH * 3600));
+  ctx.fillStyle = sty.track; ctx.fillRect(0, 0, W, 6);
+  ctx.fillStyle = sty.bar; ctx.fillRect(0, 0, W * frac, 6);
+}
+let last = performance.now();
+function frame(now){
+  if (T.gen !== gen) return;
+  const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+  try{ update(dt); render(); }catch(e){ console.error(e); }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- settings form ---------- */
+let formUnits = 'lb', formLb = {};
+const fU = lb => formUnits === 'kg' ? lb / LB : lb, fLb = v => formUnits === 'kg' ? v * LB : v, r1 = v => Math.round(v * 10) / 10;
+function openSettings(from){
+  S.settingsFrom = from;
+  formUnits = cfg.units; $('uLb').checked = formUnits === 'lb'; $('uKg').checked = formUnits === 'kg';
+  document.querySelectorAll('[data-u]').forEach(el => el.textContent = formUnits);
+  formLb = {sTarget: cfg.target, sTol: cfg.tol};
+  for (const k in formLb) $(k).value = r1(fU(formLb[k]));
+  $('sGoal').value = cfg.goalH;
+  show('settings');
+}
+function closeSettings(){ if (S.settingsFrom === 'live' && S.mode === 'live') enterLive(S.src); else goHome(); summary(); hud(); }
+for (const k of ['sTarget', 'sTol']) $(k).addEventListener('input', () => { const v = parseFloat($(k).value); if (isFinite(v)) formLb[k] = fLb(v); });
+for (const id of ['uLb', 'uKg']) $(id).addEventListener('change', () => {
+  const next = $('uKg').checked ? 'kg' : 'lb'; if (next === formUnits) return;
+  formUnits = next; document.querySelectorAll('[data-u]').forEach(el => el.textContent = formUnits);
+  for (const k in formLb) if (isFinite(formLb[k])) $(k).value = r1(fU(formLb[k]));
+});
+$('setForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const lbv = (k, lo, hi, fb) => { const v = formLb[k]; return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fb; };
+  const target = lbv('sTarget', 0.5, 200, cfg.target), g = parseFloat($('sGoal').value);
+  Object.assign(cfg, {target, tol: Math.max(0.2, Math.min(target * 0.8, lbv('sTol', 0.2, 100, cfg.tol))), goalH: isFinite(g) ? Math.min(40, Math.max(0.5, g)) : cfg.goalH, units: formUnits});
+  saveLocal(); closeSettings();
+});
+$('setCancel').addEventListener('click', closeSettings);
+
+/* ---------- wiring ---------- */
+$('connectBtn').addEventListener('click', connect);
+$('demoBtn').addEventListener('click', () => { note(''); enterLive('demo'); });
+$('homeSettings').addEventListener('click', () => openSettings('home'));
+$('liveSettings').addEventListener('click', () => openSettings('live'));
+$('zeroBtn').addEventListener('click', zeroNow);
+function setStyle(k){
+  cfg.style = STY[k] ? k : 'tide'; document.body.dataset.style = cfg.style;
+  for (const el of $('stylePick').children) el.setAttribute('aria-pressed', el.dataset.k === cfg.style);
+  $('styleBtn').textContent = STY[cfg.style].name; $('styleBtn').setAttribute('aria-label', 'Style: ' + STY[cfg.style].name + '. Tap to change');
+}
+function buildStyles(){
+  const box = $('stylePick'); box.textContent = '';
+  for (const k of Object.keys(STY)){ const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'chip'; bt.dataset.k = k; bt.textContent = STY[k].name; bt.addEventListener('click', () => { setStyle(k); saveLocal(); }); box.append(bt); }
+  setStyle(cfg.style);
+}
+$('styleBtn').addEventListener('click', () => { const ks = Object.keys(STY); setStyle(ks[(ks.indexOf(cfg.style) + 1) % ks.length]); saveLocal(); });
+$('disconnectBtn').addEventListener('click', async () => { saveLog(); if (S.src === 'ble') await disconnect(); S.src = 'none'; goHome(); });
+document.addEventListener('visibilitychange', () => { saveLog(); if (!document.hidden && S.mode === 'live') keepAwake(); });
+addEventListener('pagehide', () => { saveLog(); try{ T.dev && T.dev.gatt && T.dev.gatt.connected && T.dev.gatt.disconnect(); }catch(e){} });
+const ro = new ResizeObserver(() => { if (T.gen === gen) layout(); }); ro.observe(app);
+
+T.onPacket = handlePacket; T.onDisconnect = onDisconnect; T.save = saveLog;
+window.FF = {S, bands, handlePacket, setCfg: o => Object.assign(cfg, o), cfg: () => cfg, demo: v => { demoPtr = v; }, log: () => log, weekSecs, todaySecs};
+
+loadLocal(); loadLog(); buildStyles(); layout(); summary(); hud();
+if (connected()) enterLive('ble'); else goHome();
+requestAnimationFrame(t => { last = t; frame(t); });
+}
+</script>
+</body>
+</html>
